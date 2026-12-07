@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Design director: a Claude Code agent that stopped my designs looking the same</title>
-<meta name="description" content="A private tool. A Claude Code agent that runs UI design in legs, with my decision between each one. 21 legs across 6 projects, shown with its real numbers.">
+<meta name="description" content="A private tool. A Claude Code agent that runs UI design in legs, with my decision between each one. 24 legs across 7 projects, shown with its real numbers.">
 <link rel="canonical" href="https://gauravg.dev/builds/design-director/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Design director: a Claude Code agent, measured">
-<meta property="og:description" content="21 design legs across 6 projects since 27 Oct 2026. 1 sent back. 5 times it broke. A private tool, shown with its real numbers.">
+<meta property="og:description" content="24 design legs across 7 projects since 27 Oct 2026. 1 sent back. 5 times it broke. A private tool, shown with its real numbers.">
 <meta property="og:url" content="https://gauravg.dev/builds/design-director/">
 <meta property="og:image" content="https://gauravg.dev/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -42,8 +42,8 @@
     </section>
 
     <section class="stats" aria-label="Headline numbers">
-      <div class="stat"><span class="num">21</span><span class="lab">design legs run, 27 Oct to 20 Nov 2026</span></div>
-      <div class="stat"><span class="num">6</span><span class="lab">projects it designed</span></div>
+      <div class="stat"><span class="num">24</span><span class="lab">design legs run, 27 Oct to 7 Dec 2026</span></div>
+      <div class="stat"><span class="num">7</span><span class="lab">projects it designed</span></div>
       <div class="stat"><span class="num">1</span><span class="lab">leg I sent back as too generic</span></div>
       <div class="stat"><span class="num">5</span><span class="lab">times the tool itself broke</span></div>
     </section>
@@ -52,26 +52,26 @@
       <h2>Did the looks stop repeating</h2>
       <p>I keep a register of the look of every project I ship: background, headline type, font and corner radius. The agent reads it and checks each new direction against my last three projects.</p>
       <div class="compare" role="table" aria-label="Looks before and after the agent">
-        <div class="cmp-row cmp-head" role="row"><span role="columnheader">In the register</span><span role="columnheader">Before, 11 rows</span><span role="columnheader">With the agent, 4 rows</span></div>
-        <div class="cmp-row" role="row"><span role="rowheader">Warm background, light theme</span><span role="cell">8 of 9</span><span role="cell">0 of 4</span></div>
-        <div class="cmp-row" role="row"><span role="rowheader">Serif headline</span><span role="cell">4 of 11</span><span role="cell">0 of 4</span></div>
-        <div class="cmp-row" role="row"><span role="rowheader">Theme left to the device setting</span><span role="cell">6 of 11</span><span role="cell">0 of 4</span></div>
+        <div class="cmp-row cmp-head" role="row"><span role="columnheader">In the register</span><span role="columnheader">Before, 11 rows</span><span role="columnheader">With the agent, 5 rows</span></div>
+        <div class="cmp-row" role="row"><span role="rowheader">Warm background, light theme</span><span role="cell">8 of 9</span><span role="cell">0 of 5</span></div>
+        <div class="cmp-row" role="row"><span role="rowheader">Serif headline</span><span role="cell">4 of 11</span><span role="cell">0 of 5</span></div>
+        <div class="cmp-row" role="row"><span role="rowheader">Theme left to the device setting</span><span role="cell">6 of 11</span><span role="cell">1 of 5</span></div>
       </div>
-      <p class="note">Four rows is a small sample. The agent reads this register and is told to keep its distance from it, so part of the change is by design. It shows the rule was followed, not that the designs are better.</p>
+      <p class="note">The one theme left to the device is Breakpoint, my own call over the agent's pick. Five rows is a small sample. The agent reads this register and is told to keep its distance from it, so part of the change is by design. It shows the rule was followed, not that the designs are better.</p>
     </section>
 
     <section>
       <h2>How the legs went</h2>
-      <p>Each leg ends with a packet: what it built, light and dark side by side, the checks it ran and the calls I need to make. My decision goes into the project's progress file before the next leg starts. I counted 21 legs in those files.</p>
+      <p>Each leg ends with a packet: what it built, light and dark side by side, the checks it ran and the calls I need to make. My decision goes into the project's progress file before the next leg starts. I counted 24 legs in those files.</p>
       <div class="bars" role="table" aria-label="Legs by type">
-        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">A: research and charter</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:23.8%"></span></span><span class="bar-val" role="cell">5</span></div>
-        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">B: two or three directions</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:28.6%"></span></span><span class="bar-val" role="cell">6</span></div>
-        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">C: design system and showcase</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:28.6%"></span></span><span class="bar-val" role="cell">6</span></div>
-        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">D: spec</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:14.3%"></span></span><span class="bar-val" role="cell">3</span></div>
-        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">P: small change inside a finished design</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:4.8%"></span></span><span class="bar-val" role="cell">1</span></div>
+        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">A: research and charter</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:25%"></span></span><span class="bar-val" role="cell">6</span></div>
+        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">B: two or three directions</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:29.2%"></span></span><span class="bar-val" role="cell">7</span></div>
+        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">C: design system and showcase</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:29.2%"></span></span><span class="bar-val" role="cell">7</span></div>
+        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">D: spec</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:12.5%"></span></span><span class="bar-val" role="cell">3</span></div>
+        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">P: small change inside a finished design</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:4.2%"></span></span><span class="bar-val" role="cell">1</span></div>
       </div>
-      <p>Claude read my decision lines and sorted them. About 11 packets I approved as they came, and about 4 with edits. I picked a direction 5 times, and twice I picked against the agent's own pick. I sent back 1 leg, because all three directions in it looked generic. Four of the 5 projects that needed a design system got one. I paused the fifth.</p>
-      <p class="note">The session files show only 10 of the 21 legs. The other 11 fall on days with no saved session, and I do not know why. So the count comes from the progress files, which match the session files wherever both exist.</p>
+      <p>Claude read my decision lines and sorted them. About 12 packets I approved as they came, and about 5 with edits. I picked a direction 6 times, and twice I picked against the agent's own pick. I sent back 1 leg, because all three directions in it looked generic. Five of the 6 projects that needed a design system got one. I paused the fifth.</p>
+      <p class="note">The session files show only 13 of the 24 legs. The other 11 fall on days with no saved session, and I do not know why. So the count comes from the progress files, which match the session files wherever both exist.</p>
     </section>
 
     <section>
@@ -108,9 +108,9 @@
     <section class="sources">
       <h2>Sources</h2>
       <ul>
-        <li>Legs and decisions: the design progress file in each of 6 projects, read 7 Dec 2026. Sorting the decisions took judgment, so those counts are approximate.</li>
+        <li>Legs and decisions: the design progress file in each of 7 projects, read 7 Dec 2026. Sorting the decisions took judgment, so those counts are approximate.</li>
         <li>Session cross-check: Claude Code session files on my laptop, 2 Oct to 7 Dec 2026, one entry per tool call.</li>
-        <li>Looks: my look register, 15 rows, split at 27 Oct 2026.</li>
+        <li>Looks: my look register, 16 rows, split at 27 Oct 2026.</li>
         <li>Breaks: dated commits and notes in my setup repo and project memory.</li>
         <li>Tests: the agent's rule test and the design check test, run 7 Dec 2026.</li>
         <li>Public projects and star counts: checked on GitHub, 7 Dec 2026.</li>
