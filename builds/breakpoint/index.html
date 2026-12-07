@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breakpoint: the one step where every UPI scam breaks</title>
+<meta name="description" content="Six UPI scam scripts, played one caller line at a time. Each stops at the one step no real bank, app or police officer ever takes, with the official rule it breaks.">
+<link rel="canonical" href="https://gauravg.dev/builds/breakpoint/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Breakpoint: the one step where every UPI scam breaks">
+<meta property="og:description" content="Six UPI scam scripts, each stopped at the step no real caller ever takes, with the official rule it breaks.">
+<meta property="og:url" content="https://gauravg.dev/builds/breakpoint/">
+<meta property="og:image" content="https://gauravg.dev/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script>
+  /* Theme before first paint: ?theme= wins, then the saved toggle, else follow the OS. */
+  (function () {
+    var r = document.documentElement, t = new URLSearchParams(location.search).get('theme');
+    if (t !== 'light' && t !== 'dark') { try { t = localStorage.getItem('breakpoint-theme'); } catch (e) { t = null; } }
+    if (t === 'light' || t === 'dark') { r.setAttribute('data-theme', t); r.setAttribute('data-locked', ''); return; }
+    var m = matchMedia('(prefers-color-scheme: dark)');
+    r.setAttribute('data-theme', m.matches ? 'dark' : 'light');
+    m.addEventListener('change', function (e) { if (!r.hasAttribute('data-locked')) r.setAttribute('data-theme', e.matches ? 'dark' : 'light'); });
+  })();
+</script>
+<link rel="preload" href="/builds/breakpoint/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/builds/breakpoint/style.css">
+</head>
+<body>
+<header class="band">
+  <p class="name">Breakpoint</p>
+  <div class="band-end">
+    <a class="back" href="/builds.html">&larr; All builds</a>
+    <button class="toggle" type="button" id="themeBtn" aria-label="Switch between light and dark">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>
+    </button>
+  </div>
+</header>
+<hr class="fold">
+
+<main>
+  <div class="card" id="card">
+    <section class="panel p-lead">
+      <h1>Every UPI scam asks for one thing no real caller ever will.</h1>
+      <nav aria-label="Scam scripts"><ol class="index" id="index"></ol></nav>
+    </section>
+    <section class="panel p-script" aria-labelledby="scriptName">
+      <div class="script-head"><h2 id="scriptName"></h2><p class="count" id="count"></p></div>
+      <ol class="lines" id="lines"></ol>
+    </section>
+    <section class="panel p-rule" aria-label="The rule" aria-live="polite">
+      <div class="rule" id="rule"></div>
+    </section>
+    <div class="panel p-actions">
+      <div class="actions" id="actions"></div>
+      <p class="made-up">Names and amounts in the scripts are made up.</p>
+    </div>
+  </div>
+  <hr class="fold">
+
+  <section class="after" aria-labelledby="h-help">
+    <h2 id="h-help">If it already happened</h2>
+    <ol class="steps help-grid">
+      <li><span class="dot"><i></i></span><div><p><span class="big">Call 1930</span>Do it at once. Or report at <a href="https://cybercrime.gov.in">cybercrime.gov.in</a>.</p></div></li>
+      <li><span class="dot"><i></i></span><div><p><span class="big">Tell your bank</span>The same day, by its official number or branch.</p></div></li>
+      <li><svg class="mini" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="20" cy="20" r="10.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        <div><p>Today, if someone else took the money and you tell your bank within 3 working days, you lose nothing. If you shared your PIN or OTP, the loss is yours until you report it.</p>
+        <p class="src">RBI circular RBI/2017-18/15, <a href="https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=11040">6 Jul 2017</a></p></div></li>
+      <li><svg class="mini" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="20" cy="20" r="10.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        <div><p>From 1 Jan 2027, you get 5 calendar days, and a payment you were forced to make counts as fraud.</p>
+        <p class="src">RBI notification RBI/2026-27/167, <a href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13543&amp;Mode=0">24 Jun 2026</a></p></div></li>
+    </ol>
+  </section>
+  <hr class="fold">
+
+  <section class="after" aria-labelledby="h-num">
+    <h2 id="h-num">Why there are no loss figures here</h2>
+    <p class="prose">No official source splits UPI losses by scam type. So I picked these six scripts from what RBI and I4C warn about, not from how much each one costs. Each rule is quoted from the official page it names.</p>
+  </section>
+  <hr class="fold">
+
+  <section class="after" aria-labelledby="h-why">
+    <h2 id="h-why" class="vh">Why I built this</h2>
+    <p class="why">Scam warnings list scams. A scam call is a script, and I wanted to show the one step where each script breaks.</p>
+    <p class="sig">Gaurav Gupta, <a href="/builds.html">gauravg.dev/builds</a></p>
+  </section>
+  <hr class="fold">
+
+  <section class="after" aria-labelledby="h-src">
+    <h2 id="h-src">Sources</h2>
+    <ol class="sources">
+      <li>RBI, <a href="https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf">BE(A)WARE booklet (PDF)</a>, 7 Mar 2022.</li>
+      <li>I4C, <a href="https://i4c.mha.gov.in/theme/resources/advisories/ADVISORYTAU-ADV-003DigitalArrest06.03.2025.pdf">advisory TAU/ADV/003 on digital arrest (PDF)</a>, 6 Mar 2025.</li>
+      <li>RBI, <a href="https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=11040">circular RBI/2017-18/15</a>, 6 Jul 2017.</li>
+      <li>RBI, <a href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13543&amp;Mode=0">notification RBI/2026-27/167</a>, 24 Jun 2026.</li>
+    </ol>
+    <p class="foot">Rules read on the official pages on 7 Dec 2026. Names, numbers and amounts in the scripts are made up.</p>
+  </section>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -4 0 0 0 3.3" result="m"/>
+      <feComposite in="SourceGraphic" in2="m" operator="in"/>
+    </filter>
+  </defs>
+</svg>
+
+<script src="/builds/breakpoint/scripts.js"></script>
+<script src="/builds/breakpoint/app.js"></script>
+<script src="/analytics.js" defer></script>
+</body>
+</html>
