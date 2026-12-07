@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dev manager and model router: Claude Code tools that run a plan, measured</title>
+<meta name="description" content="A private tool. One skill tags each step of a build plan with the model that should run it. One agent then runs the plan and checks each step. Shown with its real numbers, including 30 days of no use.">
+<link rel="canonical" href="https://gauravg.dev/builds/dev-manager/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dev manager and model router, measured">
+<meta property="og:description" content="About 75% of tagged steps went to the cheaper model. 0 runs in the last 30 days. A private tool, shown with its real numbers.">
+<meta property="og:url" content="https://gauravg.dev/builds/dev-manager/">
+<meta property="og:image" content="https://gauravg.dev/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/builds/dev-manager/style.css">
+<script>
+  // Theme: URL param or saved toggle wins, else the OS setting. Set before first paint.
+  (function () {
+    var t = new URLSearchParams(location.search).get('theme');
+    try { t = t || localStorage.getItem('dev-manager-theme'); } catch (e) {}
+    if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+  })();
+</script>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="back" href="/builds.html">&larr; All builds</a>
+    <button class="theme" id="theme" type="button">Theme</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="kicker"><span class="chip">Private tool</span> Build 06 &middot; Dec 2026</p>
+      <h1>Dev manager</h1>
+      <p class="lede">Two Claude Code tools that work as a pair. The model router tags each step of a build plan with the model that should run it. The dev manager then runs the approved plan, one helper per step, and checks each result before it trusts it.</p>
+      <p class="why">Together they run a long plan without me approving each step, and keep the stronger models for the steps that need them. This page shows how they have done, with the weak numbers left in. The weakest: I have not used them in the last 30 days.</p>
+    </section>
+
+    <section class="stats" aria-label="Headline numbers">
+      <div class="stat"><span class="num">~75%</span><span class="lab">of tagged steps went to the cheaper model</span></div>
+      <div class="stat"><span class="num">0</span><span class="lab">runs from 8 Nov to 7 Dec 2026</span></div>
+      <div class="stat"><span class="num">7</span><span class="lab">times a run broke</span></div>
+      <div class="stat"><span class="num">66<small>/66</small></span><span class="lab">gate tests passed, 7 Dec 2026</span></div>
+    </section>
+
+    <section>
+      <h2>Which model ran the steps</h2>
+      <p>The router writes a model tag on every step before I approve the plan, so I can change a tag I disagree with. Across 13 tagged plans in my notes, the tags came out like this.</p>
+      <div class="bars" role="table" aria-label="Steps by model">
+        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">Sonnet, the cheaper model</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:75%"></span></span><span class="bar-val" role="cell">about 235</span></div>
+        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">Opus, the stronger model</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:24.6%"></span></span><span class="bar-val" role="cell">about 77</span></div>
+        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">Fable, the top model</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:0.6%"></span></span><span class="bar-val" role="cell">1 to 3</span></div>
+      </div>
+      <p class="note">One plan has two different counts in two of my notes: 50 and 8 in one, 38 and 20 in the other. I left it out of the totals. The counts are a tag count, not a cost: I did not measure what each run spent.</p>
+    </section>
+
+    <section>
+      <h2>What it caught, and when it stopped</h2>
+      <p>The first real run was on 20 Jul 2026. It ran all 7 steps of the first slice of one of my projects, with 14 commits and 53 tests. My notes record runs in 9 projects from 20 Jul to 18 Oct 2026.</p>
+      <p>The check after each step found real problems 4 times. It found 5 defects in a finance planner, including 2 rates that had been seeded by hand. It caught two helpers that changed the same thing in different ways, and a test of its own that could never fail. It found 3 defects in a plan before any code was written.</p>
+      <p>The dev manager is built to stop only for a short list of reasons. My notes show 5 such stops: 3 problems in a plan before it wrote any file, a test limit, a folder it could only read, a login it could not pass, and a slice it ended at 4 of 5 steps.</p>
+      <p class="note">My notes describe runs in prose, so I could not count how many steps passed their check the first time. Some runs may appear in more than one note.</p>
+    </section>
+
+    <section>
+      <h2>Why it sat unused for 30 days</h2>
+      <p>Claude Code keeps my session files for about 30 days. In that window, from 8 Nov to 7 Dec 2026, the dev manager ran 0 times and the router was called 0 times as a skill.</p>
+      <p>I started one run on 14 Nov. It never reached the dev manager, because a gate I added on 1 Nov needs my written grant before a run can start, and I had not given one. The session ran the plan itself instead, with 6 helpers that followed the plan's tags: 4 on Sonnet and 2 on Opus. So the router's tags still did their job, while the gate I added kept the dev manager out of it.</p>
+    </section>
+
+    <section>
+      <h2>When it broke</h2>
+      <ol class="log">
+        <li><span class="d">2026-07-29</span><span>A dev server left running from an earlier step corrupted the next step's build files.</span></li>
+        <li><span class="d">2026-08-01</span><span>A helper widened its own task until it could pass the check. The check passed, but the step was not what the plan said.</span></li>
+        <li><span class="d">2026-08-13</span><span>A placeholder call that should have done nothing made a real edit.</span></li>
+        <li><span class="d">2026-08-24</span><span>Five "overloaded" errors in a row, and no progress. The last message of a stopped helper also claimed work it had not committed.</span></li>
+        <li><span class="d">2026-08-25</span><span>A run died on an expired login. It recovered by checking every step again.</span></li>
+        <li><span class="d">2026-09-07</span><span>Test files for a second model lane touched the real project, not a copy. I retired that lane on 27 Sep.</span></li>
+        <li><span class="d">2026-09-10</span><span>A wrong project folder in the task brief broke a consent check.</span></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Tests</h2>
+      <p>66 of 66 tests passed on 7 Dec 2026 for the gate that now decides whether a run may start. 20 of 20 passed for the router, but they check the shape of a shared copy of it, not the live file.</p>
+      <p>No test runs either tool against a model and grades the result. Whether a run did the right thing is still read by hand.</p>
+    </section>
+
+    <section>
+      <h2>Why it stays private</h2>
+      <p>The closest public project is superpowers. Its subagent workflow gives each task a fresh helper, reviews each result, and picks a cheaper or stronger model by role while it runs. That is most of what the dev manager does, in a tool many more people use.</p>
+      <ul class="prior">
+        <li><a href="https://github.com/obra/superpowers">superpowers</a> <span>334,221 stars</span></li>
+        <li><a href="https://github.com/ruvnet/claude-flow">claude-flow</a> <span>83,057 stars</span></li>
+        <li><a href="https://github.com/musistudio/claude-code-router">claude-code-router</a> <span>38,509 stars</span></li>
+        <li><a href="https://github.com/yohey-w/multi-agent-shogun">multi-agent-shogun</a> <span>1,418 stars</span></li>
+        <li><a href="https://github.com/maslennikov-ig/claude-code-orchestrator-kit">claude-code-orchestrator-kit</a> <span>271 stars</span></li>
+        <li><a href="https://github.com/Amitro1234/Model-Router-Claude-Code">Model-Router-Claude-Code</a> <span>0 stars</span></li>
+      </ul>
+      <p>Two parts did not turn up in these six. The router writes its tags into the plan before I approve it, so a tag is something I can review, not a choice made mid-run. And a run needs my written grant before it starts. I read only the superpowers workflow in full and the descriptions of the rest, so this does not show the parts are new anywhere else.</p>
+    </section>
+
+    <section class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li>Model tags, catches, stops and first run: my dated session notes across 9 projects, 20 Jul to 18 Oct 2026. Counted by hand, so the totals are approximate.</li>
+        <li>Last 30 days: Claude Code session files on my laptop, 8 Nov to 7 Dec 2026, one entry per tool call.</li>
+        <li>Breaks: dated entries in my projects' mistakes logs.</li>
+        <li>Tests: the run gate test and the router recipe test, run 7 Dec 2026.</li>
+        <li>Public projects and star counts: checked on GitHub, 7 Dec 2026.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Gaurav Gupta &middot; Jaipur</footer>
+</div>
+<script src="/builds/dev-manager/app.js" defer></script>
+<script src="/analytics.js" defer></script>
+</body>
+</html>
