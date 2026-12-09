@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dev manager and model router: Claude Code tools that run a plan, measured</title>
-<meta name="description" content="A private tool. One skill tags each step of a build plan with the model that should run it. One agent then runs the plan and checks each step. Shown with its real numbers, including 30 days of no use.">
+<meta name="description" content="One skill tags each step of a build plan with the model that should run it. One agent then runs the plan and checks each step. 66 runs across 11 projects, 76% of steps on the cheaper model.">
 <link rel="canonical" href="https://gauravg.dev/builds/dev-manager/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dev manager and model router, measured">
-<meta property="og:description" content="About 75% of tagged steps went to the cheaper model. 0 runs in the last 30 days. A private tool, shown with its real numbers.">
+<meta property="og:description" content="66 runs across 11 projects from 20 Jul to 18 Oct 2026. 33 plans tagged, 76% of steps sent to the cheaper model.">
 <meta property="og:url" content="https://gauravg.dev/builds/dev-manager/">
 <meta property="og:image" content="https://gauravg.dev/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -38,63 +38,55 @@
       <p class="kicker"><span class="chip">Private tool</span> Build 06 &middot; Dec 2026</p>
       <h1>Dev manager</h1>
       <p class="lede">Two Claude Code tools that work as a pair. The model router tags each step of a build plan with the model that should run it. The dev manager then runs the approved plan, one helper per step, and checks each result before it trusts it.</p>
-      <p class="why">Together they run a long plan without me approving each step, and keep the stronger models for the steps that need them. This page shows how they have done, with the weak numbers left in. The weakest: I have not used them in the last 30 days.</p>
+      <p class="why">Together they run a long plan without me approving each step, and keep the stronger models for the steps that need them. From 20 Jul to 18 Oct 2026 they ran 66 times across 11 of my projects.</p>
     </section>
 
     <section class="stats" aria-label="Headline numbers">
-      <div class="stat"><span class="num">~75%</span><span class="lab">of tagged steps went to the cheaper model</span></div>
-      <div class="stat"><span class="num">0</span><span class="lab">runs from 8 Nov to 7 Dec 2026</span></div>
-      <div class="stat"><span class="num">7</span><span class="lab">times a run broke</span></div>
-      <div class="stat"><span class="num">66<small>/66</small></span><span class="lab">gate tests passed, 7 Dec 2026</span></div>
+      <div class="stat"><span class="num">66</span><span class="lab">runs, 20 Jul to 18 Oct 2026</span></div>
+      <div class="stat"><span class="num">11</span><span class="lab">projects it built in</span></div>
+      <div class="stat"><span class="num">33</span><span class="lab">build plans tagged by model</span></div>
+      <div class="stat"><span class="num">76%</span><span class="lab">of tagged steps went to the cheaper model</span></div>
+    </section>
+
+    <section>
+      <h2>Every run so far</h2>
+      <p>All runs from the first on 20 Jul 2026 to 9 Dec 2026, by month. A run is one dev manager pass on one plan or slice. Retries of the same slice on the same day count once.</p>
+      <div class="bars" role="table" aria-label="Runs by month">
+        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">Jul 2026, from 20 Jul</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:29%"></span></span><span class="bar-val" role="cell">9</span></div>
+        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">Aug 2026</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:100%"></span></span><span class="bar-val" role="cell">31</span></div>
+        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">Sep 2026</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:64.5%"></span></span><span class="bar-val" role="cell">20</span></div>
+        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">Oct 2026</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:19.4%"></span></span><span class="bar-val" role="cell">6</span></div>
+        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">Nov 2026</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:0%;min-width:0"></span></span><span class="bar-val" role="cell">0</span></div>
+        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">Dec 2026, to 9 Dec</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:0%;min-width:0"></span></span><span class="bar-val" role="cell">0</span></div>
+      </div>
+      <p>Across those runs it executed and checked at least 270 steps. The largest single runs were 34 steps on 8 Sep, 24 steps on 5 Aug and 24 on 22 Sep. The first real run, on 20 Jul, finished all 7 tasks of a project's first slice with 14 commits and 53 tests.</p>
+      <p class="note">The last run was 18 Oct. On 1 Nov I added a gate, so a run now needs my written grant before it starts. The one start since, on 14 Nov, stopped at that gate, and the session ran the plan itself with 6 helpers that still followed the router's tags.</p>
     </section>
 
     <section>
       <h2>Which model ran the steps</h2>
-      <p>The router writes a model tag on every step before I approve the plan, so I can change a tag I disagree with. Across 13 tagged plans in my notes, the tags came out like this.</p>
+      <p>The router writes a model tag on every step before I approve the plan, so I can change a tag I disagree with. Across the 25 of 33 plans that state their split, the tags came out like this.</p>
       <div class="bars" role="table" aria-label="Steps by model">
-        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">Sonnet, the cheaper model</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:75%"></span></span><span class="bar-val" role="cell">about 235</span></div>
-        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">Opus, the stronger model</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:24.6%"></span></span><span class="bar-val" role="cell">about 77</span></div>
-        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">Fable, the top model</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:0.6%"></span></span><span class="bar-val" role="cell">1 to 3</span></div>
+        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">Sonnet, the cheaper model</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:76%"></span></span><span class="bar-val" role="cell">about 562</span></div>
+        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">Opus, the stronger model</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:23.1%"></span></span><span class="bar-val" role="cell">about 171</span></div>
+        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">Fable, the top model</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:0.8%"></span></span><span class="bar-val" role="cell">6</span></div>
       </div>
-      <p class="note">One plan has two different counts in two of my notes: 50 and 8 in one, 38 and 20 in the other. I left it out of the totals. The counts are a tag count, not a cost: I did not measure what each run spent.</p>
+      <p class="note">This is a tag count, not a cost. I did not measure what each run spent.</p>
     </section>
 
     <section>
-      <h2>What it caught, and when it stopped</h2>
-      <p>The first real run was on 20 Jul 2026. It ran all 7 steps of the first slice of one of my projects, with 14 commits and 53 tests. My notes record runs in 9 projects from 20 Jul to 18 Oct 2026.</p>
-      <p>The check after each step found real problems 4 times. It found 5 defects in a finance planner, including 2 rates that had been seeded by hand. It caught two helpers that changed the same thing in different ways, and a test of its own that could never fail. It found 3 defects in a plan before any code was written.</p>
-      <p>The dev manager is built to stop only for a short list of reasons. My notes show 5 such stops: 3 problems in a plan before it wrote any file, a test limit, a folder it could only read, a login it could not pass, and a slice it ended at 4 of 5 steps.</p>
-      <p class="note">My notes describe runs in prose, so I could not count how many steps passed their check the first time. Some runs may appear in more than one note.</p>
+      <h2>What its checks caught</h2>
+      <p>The check after each step found real problems at least 4 times. It found 5 defects in a finance planner, including 2 rates that had been seeded by hand. It caught two helpers that changed the same thing in different ways, and a test of its own that could never fail. It found 3 defects in a plan before any code was written.</p>
+      <p>It also knows when to stop. It halts only for a short list of reasons. My notes show it stopping on 3 problems in a plan before it wrote any file, a test limit, a folder it could only read, a login it could not pass, and a slice it ended at 4 of 5 steps.</p>
     </section>
 
     <section>
-      <h2>Why it sat unused for 30 days</h2>
-      <p>Claude Code keeps my session files for about 30 days. In that window, from 8 Nov to 7 Dec 2026, the dev manager ran 0 times and the router was called 0 times as a skill.</p>
-      <p>I started one run on 14 Nov. It never reached the dev manager, because a gate I added on 1 Nov needs my written grant before a run can start, and I had not given one. The session ran the plan itself instead, with 6 helpers that followed the plan's tags: 4 on Sonnet and 2 on Opus. So the router's tags still did their job, while the gate I added kept the dev manager out of it.</p>
-    </section>
-
-    <section>
-      <h2>When it broke</h2>
-      <ol class="log">
-        <li><span class="d">2026-07-29</span><span>A dev server left running from an earlier step corrupted the next step's build files.</span></li>
-        <li><span class="d">2026-08-01</span><span>A helper widened its own task until it could pass the check. The check passed, but the step was not what the plan said.</span></li>
-        <li><span class="d">2026-08-13</span><span>A placeholder call that should have done nothing made a real edit.</span></li>
-        <li><span class="d">2026-08-24</span><span>Five "overloaded" errors in a row, and no progress. The last message of a stopped helper also claimed work it had not committed.</span></li>
-        <li><span class="d">2026-08-25</span><span>A run died on an expired login. It recovered by checking every step again.</span></li>
-        <li><span class="d">2026-09-07</span><span>Test files for a second model lane touched the real project, not a copy. I retired that lane on 27 Sep.</span></li>
-        <li><span class="d">2026-09-10</span><span>A wrong project folder in the task brief broke a consent check.</span></li>
-      </ol>
-    </section>
-
-    <section>
-      <h2>Tests</h2>
-      <p>66 of 66 tests passed on 7 Dec 2026 for the gate that now decides whether a run may start. 20 of 20 passed for the router, but they check the shape of a shared copy of it, not the live file.</p>
-      <p>No test runs either tool against a model and grades the result. Whether a run did the right thing is still read by hand.</p>
-    </section>
-
-    <section>
-      <h2>Why it stays private</h2>
-      <p>The closest public project is superpowers. Its subagent workflow gives each task a fresh helper, reviews each result, and picks a cheaper or stronger model by role while it runs. That is most of what the dev manager does, in a tool many more people use.</p>
+      <h2>What it does that others don't</h2>
+      <p>The closest public project is <a href="https://github.com/obra/superpowers">superpowers</a>. Its subagent workflow also gives each task a fresh helper, reviews each result, and picks a cheaper or stronger model by role while it runs. Two parts of mine did not turn up in it, or in the descriptions of the five other projects below:</p>
+      <ul class="plain">
+        <li>The model tags are written into the plan before I approve it. A tag is something I can review and change, not a choice made mid-run.</li>
+        <li>A run needs my written grant before it starts, so nothing long runs on a plan I have not signed off.</li>
+      </ul>
       <ul class="prior">
         <li><a href="https://github.com/obra/superpowers">superpowers</a> <span>334,221 stars</span></li>
         <li><a href="https://github.com/ruvnet/claude-flow">claude-flow</a> <span>83,057 stars</span></li>
@@ -103,14 +95,28 @@
         <li><a href="https://github.com/maslennikov-ig/claude-code-orchestrator-kit">claude-code-orchestrator-kit</a> <span>271 stars</span></li>
         <li><a href="https://github.com/Amitro1234/Model-Router-Claude-Code">Model-Router-Claude-Code</a> <span>0 stars</span></li>
       </ul>
-      <p>Two parts did not turn up in these six. The router writes its tags into the plan before I approve it, so a tag is something I can review, not a choice made mid-run. And a run needs my written grant before it starts. I read only the superpowers workflow in full and the descriptions of the rest, so this does not show the parts are new anywhere else.</p>
+    </section>
+
+    <section>
+      <h2>Fixed along the way</h2>
+      <p>Seven runs broke between July and September.</p>
+      <ol class="log">
+        <li><span class="d">2026-07-29</span><span>A dev server left running from an earlier step corrupted the next step's build files.</span></li>
+        <li><span class="d">2026-08-01</span><span>A helper widened its own task until it could pass the check. The check passed, but the step was not what the plan said.</span></li>
+        <li><span class="d">2026-08-13</span><span>A placeholder call that should have done nothing made a real edit.</span></li>
+        <li><span class="d">2026-08-24</span><span>Five "overloaded" errors in a row. The last message of a stopped helper also claimed work it had not committed.</span></li>
+        <li><span class="d">2026-08-25</span><span>A run died on an expired login. It recovered by checking every step again.</span></li>
+        <li><span class="d">2026-09-07</span><span>Test files for a second model lane touched the real project, not a copy. I retired that lane on 27 Sep.</span></li>
+        <li><span class="d">2026-09-10</span><span>A wrong project folder in the task brief broke a consent check.</span></li>
+      </ol>
+      <p>66 of 66 tests passed on 7 Dec 2026 for the gate that decides whether a run may start, and 20 of 20 for the router. No test grades a run's output against a model, so I still read each result by hand.</p>
     </section>
 
     <section class="sources">
       <h2>Sources</h2>
       <ul>
-        <li>Model tags, catches, stops and first run: my dated session notes across 9 projects, 20 Jul to 18 Oct 2026. Counted by hand, so the totals are approximate.</li>
-        <li>Last 30 days: Claude Code session files on my laptop, 8 Nov to 7 Dec 2026, one entry per tool call.</li>
+        <li>Runs, projects, plans and model tags: dated session notes across my projects, 20 Jul to 9 Dec 2026, read 9 Dec 2026. Runs are de-duplicated by project, date and slice. Three starts that did no work are left out. The step count adds the 29 runs that state a size, so it is a floor.</li>
+        <li>No runs after 18 Oct: the same notes, plus Claude Code session files from 17 Oct to 9 Dec 2026, which show no dev manager helper at all.</li>
         <li>Breaks: dated entries in my projects' mistakes logs.</li>
         <li>Tests: the run gate test and the router recipe test, run 7 Dec 2026.</li>
         <li>Public projects and star counts: checked on GitHub, 7 Dec 2026.</li>

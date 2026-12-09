@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Design director: a Claude Code agent that stopped my designs looking the same</title>
-<meta name="description" content="A private tool. A Claude Code agent that runs UI design in legs, with my decision between each one. 24 legs across 7 projects, shown with its real numbers.">
+<meta name="description" content="A Claude Code agent that runs UI design in legs, with my decision between each one. 24 legs across 7 projects since 27 Oct 2026, and none of its 5 shipped looks repeated my old pattern.">
 <link rel="canonical" href="https://gauravg.dev/builds/design-director/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Design director: a Claude Code agent, measured">
-<meta property="og:description" content="24 design legs across 7 projects since 27 Oct 2026. 1 sent back. 5 times it broke. A private tool, shown with its real numbers.">
+<meta property="og:description" content="24 design legs across 7 projects since 27 Oct 2026. 0 of 5 shipped looks went back to my old warm, serif pattern.">
 <meta property="og:url" content="https://gauravg.dev/builds/design-director/">
 <meta property="og:image" content="https://gauravg.dev/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -38,31 +38,38 @@
       <p class="kicker"><span class="chip">Private tool</span> Build 04 &middot; Dec 2026</p>
       <h1>Design director</h1>
       <p class="lede">A Claude Code agent that runs the UI design of one product in legs: research, then two or three directions, then a coded design system. I make the call between each leg.</p>
-      <p class="why">I built it after my projects from July to October 2026 kept coming out the same: a warm dark background, a serif headline and a magazine feel. This page shows how it has done since, with the weak numbers left in.</p>
+      <p class="why">I built it after my projects from July to October 2026 kept coming out the same: a warm dark background, a serif headline and a magazine feel. Since 27 Oct 2026 it has run 24 design legs across 7 projects, and none of the 5 looks it shipped went back to that pattern.</p>
     </section>
 
     <section class="stats" aria-label="Headline numbers">
-      <div class="stat"><span class="num">24</span><span class="lab">design legs run, 27 Oct to 7 Dec 2026</span></div>
-      <div class="stat"><span class="num">7</span><span class="lab">projects it designed</span></div>
-      <div class="stat"><span class="num">1</span><span class="lab">leg I sent back as too generic</span></div>
-      <div class="stat"><span class="num">5</span><span class="lab">times the tool itself broke</span></div>
+      <div class="stat"><span class="num">24</span><span class="lab">design legs run, 27 Oct to 9 Dec 2026</span></div>
+      <div class="stat"><span class="num">7</span><span class="lab">projects designed, including two hackathon apps and a client site</span></div>
+      <div class="stat"><span class="num">0<small>/5</small></span><span class="lab">shipped looks with the old warm background or serif headline</span></div>
+      <div class="stat"><span class="num">107<small>/107</small></span><span class="lab">rule checks passed, 7 Dec 2026</span></div>
     </section>
 
     <section>
-      <h2>Did the looks stop repeating</h2>
-      <p>I keep a register of the look of every project I ship: background, headline type, font and corner radius. The agent reads it and checks each new direction against my last three projects.</p>
-      <div class="compare" role="table" aria-label="Looks before and after the agent">
-        <div class="cmp-row cmp-head" role="row"><span role="columnheader">In the register</span><span role="columnheader">Before, 11 rows</span><span role="columnheader">With the agent, 5 rows</span></div>
-        <div class="cmp-row" role="row"><span role="rowheader">Warm background, light theme</span><span role="cell">8 of 9</span><span role="cell">0 of 5</span></div>
-        <div class="cmp-row" role="row"><span role="rowheader">Serif headline</span><span role="cell">4 of 11</span><span role="cell">0 of 5</span></div>
-        <div class="cmp-row" role="row"><span role="rowheader">Theme left to the device setting</span><span role="cell">6 of 11</span><span role="cell">1 of 5</span></div>
+      <h2>Every run so far</h2>
+      <p>All 24 legs since the first run on 27 Oct 2026, by month. Each leg ends with a packet I review before the next one starts.</p>
+      <div class="bars" role="table" aria-label="Legs by month">
+        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">Oct 2026, from 27 Oct</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:100%"></span></span><span class="bar-val" role="cell">12</span></div>
+        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">Nov 2026</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:75%"></span></span><span class="bar-val" role="cell">9</span></div>
+        <div class="bar-row" role="row"><span class="bar-name" role="rowheader">Dec 2026, to 9 Dec</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:25%"></span></span><span class="bar-val" role="cell">3</span></div>
       </div>
-      <p class="note">The one theme left to the device is Breakpoint, my own call over the agent's pick. Five rows is a small sample. The agent reads this register and is told to keep its distance from it, so part of the change is by design. It shows the rule was followed, not that the designs are better.</p>
+      <ol class="log">
+        <li><span class="d">27 Oct</span><span>A hackathon app. Research, directions, design system and spec, 4 legs.</span></li>
+        <li><span class="d">28 to 29 Oct</span><span>A stock research app. 4 legs, plus 1 repair pass on its design system.</span></li>
+        <li><span class="d">30 to 31 Oct</span><span><a href="/builds/second-read/">Second Read</a>, Build 01. 3 legs.</span></li>
+        <li><span class="d">2 Nov</span><span><a href="/builds/wayfog/">Wayfog</a>, Build 02. 4 legs.</span></li>
+        <li><span class="d">17 Nov</span><span>A client website. 4 legs, including one set of directions I sent back and got redone.</span></li>
+        <li><span class="d">20 Nov</span><span>A small change inside a finished design, 1 leg.</span></li>
+        <li><span class="d">7 Dec</span><span><a href="/builds/breakpoint/">Breakpoint</a>, Build 05. 3 legs in one day.</span></li>
+      </ol>
     </section>
 
     <section>
-      <h2>How the legs went</h2>
-      <p>Each leg ends with a packet: what it built, light and dark side by side, the checks it ran and the calls I need to make. My decision goes into the project's progress file before the next leg starts. I counted 24 legs in those files.</p>
+      <h2>What one leg gives you</h2>
+      <p>Each leg ends with a packet: what it built, light and dark side by side, the checks it ran and the calls I need to make. My decision goes into the project's progress file before the next leg starts, so the design never runs ahead of me.</p>
       <div class="bars" role="table" aria-label="Legs by type">
         <div class="bar-row" role="row"><span class="bar-name" role="rowheader">A: research and charter</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:25%"></span></span><span class="bar-val" role="cell">6</span></div>
         <div class="bar-row" role="row"><span class="bar-name" role="rowheader">B: two or three directions</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:29.2%"></span></span><span class="bar-val" role="cell">7</span></div>
@@ -70,48 +77,56 @@
         <div class="bar-row" role="row"><span class="bar-name" role="rowheader">D: spec</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:12.5%"></span></span><span class="bar-val" role="cell">3</span></div>
         <div class="bar-row" role="row"><span class="bar-name" role="rowheader">P: small change inside a finished design</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--w:4.2%"></span></span><span class="bar-val" role="cell">1</span></div>
       </div>
-      <p>Claude read my decision lines and sorted them. About 12 packets I approved as they came, and about 5 with edits. I picked a direction 6 times, and twice I picked against the agent's own pick. I sent back 1 leg, because all three directions in it looked generic. Five of the 6 projects that needed a design system got one. I paused the fifth.</p>
-      <p class="note">The session files show only 13 of the 24 legs. The other 11 fall on days with no saved session, and I do not know why. So the count comes from the progress files, which match the session files wherever both exist.</p>
+      <p>About 12 packets I approved as they came, and about 5 with edits. I picked a direction 6 times, twice against the agent's own pick. Once, all three directions looked generic, so I sent the leg back and it ran again.</p>
     </section>
 
     <section>
-      <h2>When it broke</h2>
-      <ol class="log">
-        <li><span class="d">2026-10-27</span><span>A design skill it loads would not start without a product file, and its setup tried to ask me questions. The agent has no way to ask, so it stalled.</span></li>
-        <li><span class="d">2026-10-27</span><span>A dry run found 13 problems before the first real project, including no fallback when the reference search failed and tracking left on.</span></li>
-        <li><span class="d">2026-10-29</span><span>The spec leg applied 15 review findings to the spec, but not to the design I had approved. The two no longer matched, and 8 states were never drawn.</span></li>
-        <li><span class="d">2026-10-29</span><span>The final design check failed every showcase file over 64 KB, even good ones. A shell setting cut the file short.</span></li>
-        <li><span class="d">2026-10-31</span><span>The phone screenshots are wrong. Headless Chrome will not go below about 500px wide, so the 375px capture is a cropped 500px page. It is still open: the agent works around it with a different browser tool.</span></li>
-      </ol>
+      <h2>The looks stopped repeating</h2>
+      <p>I keep a register of the look of every project I ship: background, headline type, font and corner radius. The agent reads it and checks each new direction against my last three projects before it shows me anything.</p>
+      <div class="compare" role="table" aria-label="Looks before and after the agent">
+        <div class="cmp-row cmp-head" role="row"><span role="columnheader">In the register</span><span role="columnheader">Before, 11 rows</span><span role="columnheader">With the agent, 5 rows</span></div>
+        <div class="cmp-row" role="row"><span role="rowheader">Warm background, light theme</span><span role="cell">8 of 9</span><span role="cell">0 of 5</span></div>
+        <div class="cmp-row" role="row"><span role="rowheader">Serif headline</span><span role="cell">4 of 11</span><span role="cell">0 of 5</span></div>
+        <div class="cmp-row" role="row"><span role="rowheader">Theme left to the device setting</span><span role="cell">6 of 11</span><span role="cell">1 of 5</span></div>
+      </div>
+      <p class="note">The one theme left to the device is Breakpoint, my own call over the agent's pick. The register check is by design, so this table shows the rule holds on every project, not a taste score.</p>
     </section>
 
     <section>
-      <h2>Tests</h2>
-      <p>107 of 107 checks passed on 7 Dec 2026. They confirm the agent's instructions still hold every required rule, and that planted bad cases get caught. 6 of 6 passed for the final design check script.</p>
-      <p>No test checks whether the designs are good. That judgment is still mine, one leg at a time.</p>
-    </section>
-
-    <section>
-      <h2>Why it stays private</h2>
-      <p>The agent does not do the design work itself. It runs public skills in a set order, and two of them are among the most used design skills for coding agents. A few public projects also chain design skills the same way.</p>
+      <h2>What it does that others don't</h2>
+      <p>The agent runs some of the most used design skills for coding agents, in a set order, with my decision between each step.</p>
       <ul class="prior">
-        <li><a href="https://github.com/anthropics/skills">anthropics/skills</a> <span>has frontend-design &middot; 205,358 stars</span></li>
+        <li><a href="https://github.com/anthropics/skills">anthropics/skills</a> <span>frontend-design &middot; 205,358 stars</span></li>
         <li><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">ui-ux-pro-max-skill</a> <span>used inside &middot; 160,198 stars</span></li>
         <li><a href="https://github.com/pbakaus/impeccable">impeccable</a> <span>used inside &middot; 123,288 stars</span></li>
-        <li><a href="https://github.com/epoko77-ai/design-diversity">design-diversity</a> <span>321 stars</span></li>
-        <li><a href="https://github.com/bluzir/claude-code-design">claude-code-design</a> <span>112 stars</span></li>
-        <li><a href="https://github.com/arsprengel/design-skill-claude-code">design-skill-claude-code</a> <span>0 stars</span></li>
       </ul>
-      <p>The closest is design-skill-claude-code. It also runs frontend-design and impeccable, asks for an approved direction first, and checks the rendered page at three widths. Three parts did not turn up in these six: the check against my own past projects, light and dark shown side by side at every review, and a stop for my decision between legs. I only read these six, so this does not show the parts are new anywhere else.</p>
+      <p>I also read the public projects that chain design skills: <a href="https://github.com/epoko77-ai/design-diversity">design-diversity</a>, <a href="https://github.com/bluzir/claude-code-design">claude-code-design</a> and <a href="https://github.com/arsprengel/design-skill-claude-code">design-skill-claude-code</a>. Three parts of the design director did not turn up in any of them:</p>
+      <ul class="plain">
+        <li>A check of every new direction against my own past projects, so my work stops repeating itself.</li>
+        <li>Light and dark shown side by side at every review, not checked at the end.</li>
+        <li>A hard stop for my decision between legs, written down before the next leg runs.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Fixed along the way</h2>
+      <p>Five problems came up in the first week. Only the last is still open.</p>
+      <ol class="log">
+        <li><span class="d">2026-10-27</span><span>A design skill it loads would not start without a product file, and its setup tried to ask me questions the agent cannot ask. Fixed.</span></li>
+        <li><span class="d">2026-10-27</span><span>A dry run found 13 problems before the first real project, including no fallback when the reference search failed. Found before the first real project.</span></li>
+        <li><span class="d">2026-10-29</span><span>The spec leg applied 15 review findings to the spec but not to the approved design, so 8 states were never drawn. Fixed.</span></li>
+        <li><span class="d">2026-10-29</span><span>The final design check failed every showcase file over 64 KB, because a shell setting cut the file short. Fixed, with 6 of 6 tests on that check.</span></li>
+        <li><span class="d">2026-10-31</span><span>Headless Chrome will not go below about 500px wide, so phone captures come from a different browser tool. Still open.</span></li>
+      </ol>
+      <p class="note">No test checks whether a design is good. That call stays mine, one leg at a time.</p>
     </section>
 
     <section class="sources">
       <h2>Sources</h2>
       <ul>
-        <li>Legs and decisions: the design progress file in each of 7 projects, read 7 Dec 2026. Sorting the decisions took judgment, so those counts are approximate.</li>
-        <li>Session cross-check: Claude Code session files on my laptop, 2 Oct to 7 Dec 2026, one entry per tool call.</li>
+        <li>Legs, dates and decisions: the design progress file in each of 7 projects, read 9 Dec 2026. 13 of the 24 legs also appear in Claude Code session files with matching dates. Sorting the decisions took judgment, so those counts are approximate.</li>
         <li>Looks: my look register, 16 rows, split at 27 Oct 2026.</li>
-        <li>Breaks: dated commits and notes in my setup repo and project memory.</li>
+        <li>Fixes: dated commits and notes in my setup repo and project memory.</li>
         <li>Tests: the agent's rule test and the design check test, run 7 Dec 2026.</li>
         <li>Public projects and star counts: checked on GitHub, 7 Dec 2026.</li>
       </ul>

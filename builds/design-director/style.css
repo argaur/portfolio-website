@@ -96,3 +96,6 @@ p { margin: 0 0 14px; }
 .sources li + li { margin-top: 6px; }
 
 footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: 13px; color: var(--ink-2); }
+
+.plain { padding-left: 20px; margin: 0 0 14px; }
+.plain li + li { margin-top: 6px; }
